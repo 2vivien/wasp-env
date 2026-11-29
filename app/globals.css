@@ -1142,8 +1142,69 @@ html[data-color-mode='light'] .wasp-hero-actions a[data-variant='primary'] {
   font-weight: 500;
 }
 
-.wasp-settings-profile {
-  max-width: 720px;
+.wasp-settings-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--wasp-space-8);
+  align-items: start;
+}
+
+.wasp-settings-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wasp-space-4);
+  padding: var(--wasp-space-4);
+  border: var(--borderWidth-thin) solid var(--wasp-border);
+  border-radius: var(--wasp-radius-md);
+  background: var(--wasp-surface);
+}
+
+.wasp-settings-menu-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--wasp-space-3);
+  padding-bottom: var(--wasp-space-4);
+  border-bottom: var(--borderWidth-thin) solid var(--wasp-border);
+}
+
+.wasp-settings-menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wasp-space-1);
+}
+
+.wasp-settings-menu-nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--wasp-space-3);
+  min-height: 36px;
+  padding: var(--wasp-space-2) var(--wasp-space-3);
+  border-radius: var(--wasp-radius-sm);
+  color: var(--wasp-text);
+  text-decoration: none;
+}
+
+.wasp-settings-menu-nav a:hover {
+  background: color-mix(in srgb, var(--wasp-border) 45%, var(--wasp-surface));
+}
+
+.wasp-settings-menu-footer {
+  padding-top: var(--wasp-space-3);
+  border-top: var(--borderWidth-thin) solid var(--wasp-border);
+}
+
+.wasp-settings-panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wasp-space-6);
+  max-width: 760px;
+}
+
+.wasp-settings-panels .wasp-vault-card .wasp-vault-card {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .wasp-settings-identity {
@@ -1162,20 +1223,10 @@ html[data-color-mode='light'] .wasp-hero-actions a[data-variant='primary'] {
   color: var(--wasp-text);
 }
 
-.wasp-settings-nav {
-  display: flex;
-  gap: var(--wasp-space-4);
-  margin-bottom: var(--wasp-space-6);
-}
-
-.wasp-settings-nav a {
-  color: var(--wasp-muted);
-  text-decoration: none;
-}
-
-.wasp-settings-nav a:hover {
-  color: var(--wasp-text);
-  text-decoration: underline;
+@media (max-width: 900px) {
+  .wasp-settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 html[data-density='compact'] .wasp-vault-card {
