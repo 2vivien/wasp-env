@@ -1142,6 +1142,26 @@ html[data-color-mode='light'] .wasp-hero-actions a[data-variant='primary'] {
   font-weight: 500;
 }
 
+.wasp-settings-profile {
+  max-width: 720px;
+}
+
+.wasp-settings-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--wasp-space-3);
+}
+
+.wasp-settings-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--wasp-border) 45%, var(--wasp-surface));
+  color: var(--wasp-text);
+}
+
 .wasp-settings-nav {
   display: flex;
   gap: var(--wasp-space-4);

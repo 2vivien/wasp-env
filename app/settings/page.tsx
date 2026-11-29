@@ -1,5 +1,8 @@
+import { eq } from 'drizzle-orm'
 import { redirect } from 'next/navigation'
 import { getCurrentSession } from '@/lib/auth/session'
+import { db } from '@/lib/db'
+import { profiles } from '@/lib/db/schema'
 import { SettingsWorkspace } from '@/components/settings/settings-workspace'
 
 export const dynamic = 'force-dynamic'
@@ -7,5 +10,10 @@ export const dynamic = 'force-dynamic'
 export default async function SettingsPage() {
   const session = await getCurrentSession()
   if (!session?.user) redirect('/login?callbackURL=%2Fsettings')
-  return <SettingsWorkspace />
+  const [profile] = await db
+    .select({ handle: profiles.handle })
+    .from(profiles)
+    .where(eq(profiles.userId, session.user.id))
+    .limit(1)
+  return <SettingsWorkspace userEmail={session.user.email} userHandle={profile?.handle ?? null} />
 }

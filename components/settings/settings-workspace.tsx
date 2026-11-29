@@ -6,8 +6,16 @@ import { Button, Heading, Text, TextInput } from '@primer/react'
 import { preferencesStore, savePreferences, type Preferences } from '@/lib/preferences'
 import { SecurityBackup } from '@/components/security/security-backup'
 import { IdentityKeyMaintenance } from '@/components/security/identity-key-maintenance'
+import { SignOutButton } from './sign-out-button'
+import { PersonIcon } from '@primer/octicons-react'
 
-export function SettingsWorkspace() {
+export function SettingsWorkspace({
+  userEmail,
+  userHandle,
+}: {
+  userEmail: string
+  userHandle: string | null
+}) {
   const preferences = useSyncExternalStore(
     preferencesStore.subscribe,
     preferencesStore.getSnapshot,
@@ -20,6 +28,22 @@ export function SettingsWorkspace() {
       <Heading as="h1" id="settings-title">
         Réglages
       </Heading>
+      <section className="wasp-vault-card wasp-settings-profile" aria-labelledby="account-title">
+        <Heading as="h2" id="account-title">
+          Compte
+        </Heading>
+        <div className="wasp-settings-identity">
+          <span className="wasp-settings-avatar">
+            <PersonIcon size={20} aria-hidden="true" />
+          </span>
+          <div>
+            <Text size="small">{userHandle ? `@${userHandle}` : 'Profil'}</Text>
+            <Text size="small">{userEmail}</Text>
+          </div>
+        </div>
+        <SignOutButton />
+      </section>
+
       <nav className="wasp-settings-nav" aria-label="Sections des réglages">
         <a href="#apparence">Apparence</a>
         <a href="#securite">Sécurité</a>
