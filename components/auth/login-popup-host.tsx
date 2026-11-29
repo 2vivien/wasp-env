@@ -90,6 +90,14 @@ export function LoginPopupHost() {
             priority
             className="wasp-login-art-image"
           />
+          <Image
+            src="/wasp-05.png"
+            alt="Wasp"
+            width={2825}
+            height={1061}
+            priority
+            className="wasp-login-logo"
+          />
         </div>
         <Button variant="default" size="large" disabled={busy} onClick={() => void signIn()}>
           <GoogleIcon size={20} />

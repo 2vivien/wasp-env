@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import NextLink from 'next/link'
 import { Button, Heading, Link, Text } from '@primer/react'
 import { LoginPopupHost } from '@/components/auth/login-popup-host'
@@ -7,7 +8,14 @@ export function WaspLanding() {
     <main className="wasp-page">
       <header className="wasp-header">
         <NextLink className="wasp-wordmark" href="/" aria-label="Wasp, accueil">
-          Wasp
+          <Image
+            src="/wasp-05.png"
+            alt="Wasp"
+            width={2825}
+            height={1061}
+            className="wasp-brand-image"
+            priority
+          />
         </NextLink>
         <nav className="wasp-header-actions" aria-label="Navigation principale">
           <Link href="#security">Sécurité</Link>

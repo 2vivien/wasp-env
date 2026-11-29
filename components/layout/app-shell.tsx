@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import useSWR from 'swr'
@@ -73,8 +74,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="wasp-app-shell">
       <aside className="wasp-sidebar" aria-label="Navigation principale">
-        <Link className="wasp-sidebar-brand" href="/dashboard">
-          Wasp
+        <Link className="wasp-sidebar-brand" href="/dashboard" aria-label="Wasp, vue générale">
+          <Image
+            src="/wasp-05.png"
+            alt="Wasp"
+            width={2825}
+            height={1061}
+            className="wasp-brand-image"
+            priority
+          />
         </Link>
         <nav>
           <ul>
