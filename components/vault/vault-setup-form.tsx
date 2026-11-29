@@ -9,13 +9,12 @@ import { estimatePassphraseStrength, generatePassphrase } from '@/src/crypto/pas
 import type { VaultRecord } from './vault-workspace'
 
 export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) => void }) {
-  const [passphrase, setPassphrase] = useState('')
-  const [confirmation, setConfirmation] = useState('')
+  const [passphrase, setPassphrase] = useState(() => generatePassphrase())
+  const [confirmation, setConfirmation] = useState(() => passphrase)
   const [pending, setPending] = useState<PendingVaultKey | null>(null)
   const [answers, setAnswers] = useState(['', '', ''])
   const [isWorking, setIsWorking] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [generated, setGenerated] = useState('')
   const [copiedGroup, setCopiedGroup] = useState<number | null>(null)
 
   useEffect(
@@ -27,23 +26,18 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
 
   const strength = estimatePassphraseStrength(passphrase)
 
-  function handleGenerate() {
+  function handleRegenerate() {
     const value = generatePassphrase()
     setPassphrase(value)
     setConfirmation(value)
-    setGenerated(value)
     setError(null)
   }
 
   async function handlePrepare(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError(null)
-    if (
-      passphrase.normalize('NFKC').length < 12 ||
-      passphrase.length > 256 ||
-      passphrase !== confirmation
-    ) {
-      setError('Choisissez une phrase de 12 à 256 caractères et vérifiez qu’elle correspond.')
+    if (passphrase.normalize('NFKC').length < 12 || passphrase.length > 256) {
+      setError('La phrase proposée doit faire entre 12 et 256 caractères.')
       return
     }
     if (strength.score < 3) {
@@ -58,7 +52,6 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
       setPending(await createPendingVaultKey(passphrase))
       setPassphrase('')
       setConfirmation('')
-      setGenerated('')
       setAnswers(['', '', ''])
       setCopiedGroup(null)
     } catch {
@@ -237,59 +230,29 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
     <section className="wasp-vault-card" aria-labelledby="create-vault-title">
       <Text className="wasp-eyebrow">CONFIGURATION INITIALE</Text>
       <Heading as="h2" id="create-vault-title">
-        Créez votre phrase secrète
+        Votre phrase secrète
       </Heading>
       <Text>
-        Elle chiffre la clé du coffre dans votre navigateur. Elle n’est jamais envoyée à Wasp et ne
-        peut pas être réinitialisée par Google.
+        Wasp vous propose une phrase forte, générée dans votre navigateur. Elle chiffre la clé du
+        coffre, n’est jamais envoyée à Wasp et ne peut pas être réinitialisée par Google.
       </Text>
       <form className="wasp-vault-form" onSubmit={handlePrepare}>
-        <label className="wasp-field">
-          <span>Phrase secrète</span>
-          <TextInput
-            type="password"
-            value={passphrase}
-            onChange={(event) => setPassphrase(event.target.value)}
-            autoComplete="new-password"
-            required
-            minLength={12}
-            maxLength={256}
-          />
-        </label>
-        <label className="wasp-field">
-          <span>Confirmer la phrase secrète</span>
-          <TextInput
-            type="password"
-            value={confirmation}
-            onChange={(event) => setConfirmation(event.target.value)}
-            autoComplete="new-password"
-            required
-            minLength={12}
-            maxLength={256}
-          />
-        </label>
+        <div className="wasp-security-note">
+          <code>{passphrase}</code>
+        </div>
         <div className="wasp-inline-action">
-          <Button variant="default" onClick={handleGenerate}>
-            Générer une phrase forte
+          <Button variant="default" onClick={() => void navigator.clipboard.writeText(passphrase)}>
+            Copier
+          </Button>
+          <Button variant="invisible" onClick={handleRegenerate}>
+            En proposer une autre
           </Button>
         </div>
-        {generated && (
-          <div className="wasp-security-note">
-            <span>Phrase générée dans ce navigateur : </span>
-            <code>{generated}</code>
-            <Button
-              variant="invisible"
-              onClick={() => void navigator.clipboard.writeText(generated)}
-            >
-              Copier
-            </Button>
-          </div>
-        )}
         <Text size="small" role="status">
           Force estimée : {strength.label}
         </Text>
         <div className="wasp-security-note">
-          Votre phrase ne quitte jamais cet appareil. Utilisez une phrase longue et unique.
+          Copiez cette phrase et conservez-la hors ligne : elle ne sera plus affichée.
         </div>
         {error && (
           <Text role="alert" className="wasp-auth-error">
