@@ -1603,13 +1603,7 @@ html[data-color-mode] button[data-variant='danger'] {
   padding: 0;
 }
 
-/* Champs un peu plus hauts et déconnexion visible en bas des réglages. */
-input:not([type='checkbox']):not([type='radio']):not([type='file']),
-select,
-textarea {
-  min-height: 44px;
-}
-
+/* Déconnexion visible en bas des réglages. */
 .wasp-settings-signout {
   margin-top: var(--wasp-space-8);
   padding-top: var(--wasp-space-6);
@@ -1620,4 +1614,21 @@ textarea {
   border: var(--borderWidth-thin) solid #d93025;
   background: transparent;
   color: #d93025;
+}
+
+.wasp-secret-mask {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wasp-secret-mask-cell {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 18px;
+  border: var(--borderWidth-thin) solid var(--wasp-border-strong);
+  border-radius: 3px;
+  color: var(--wasp-muted);
+  font-family: var(--fontStack-monospace, monospace);
 }

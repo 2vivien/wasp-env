@@ -20,6 +20,7 @@ import type { EncryptedVaultItem } from '@/src/crypto/vault-key'
 import type { VaultItemKind, VaultItemMetadata } from '@/src/crypto/vault-items'
 import { VaultItemEditor } from './vault-item-editor'
 import { RecipientFingerprint } from '@/components/sharing/recipient-fingerprint'
+import { SecretMask } from './secret-mask'
 
 type Item = { id: string; encryptedPayload: EncryptedVaultItem }
 type ItemName = {
@@ -859,7 +860,7 @@ export function VaultItemList({
                             {meta.archivedAt ? ' · Archivé' : ''}
                           </Text>
                           {meta.description && <Text size="small">{meta.description}</Text>}
-                          {kind === 'secret' && <code>{revealed[id] ?? '••••••••'}</code>}
+                          {kind === 'secret' && <code>{revealed[id] ?? <SecretMask />}</code>}
                         </div>
                         <div className="wasp-secret-actions">
                           {kind === 'env-file' ? (
