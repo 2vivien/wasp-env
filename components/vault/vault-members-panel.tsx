@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import useSWR from 'swr'
 import { Button, Heading, Text, TextInput } from '@primer/react'
+import { PersonIcon } from '@primer/octicons-react'
 import { can, normalizeOverrides, type Role } from '@/lib/permissions'
 import { VaultMemberAddForm } from './vault-member-add-form'
 import { VaultRotationRunner } from './vault-rotation-runner'
@@ -16,6 +17,14 @@ type Member = {
   createdAt: string
 }
 type Job = { id: string; status: string; completedCount: number; totalCount: number | null }
+
+const ROLE_LABELS: Record<Role, string> = {
+  viewer: 'Lecteur',
+  user: 'Utilisateur',
+  editor: 'Éditeur',
+  admin: 'Administrateur',
+  owner: 'Propriétaire',
+}
 
 async function fetcher<T>(url: string): Promise<T> {
   const response = await fetch(url, { cache: 'no-store' })
@@ -97,10 +106,14 @@ export function VaultMembersPanel({
       {members.error && <Text role="alert">Impossible de charger les membres.</Text>}
       {members.data?.members.map((member) => (
         <div className="wasp-security-row" key={member.userId}>
+          <span className="wasp-settings-avatar">
+            <PersonIcon size={18} aria-hidden="true" />
+          </span>
           <div>
             <Text>{member.displayName || `@${member.handle ?? 'utilisateur'}`}</Text>
             <Text size="small">
-              {member.role} · ajouté le {new Date(member.createdAt).toLocaleDateString('fr-FR')}
+              {ROLE_LABELS[member.role]} · ajouté le{' '}
+              {new Date(member.createdAt).toLocaleDateString('fr-FR')}
             </Text>
           </div>
           {canManage && member.role !== 'owner' && (
