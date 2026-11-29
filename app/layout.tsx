@@ -6,8 +6,7 @@ import { AppShell } from '@/components/layout/app-shell'
 
 export const metadata: Metadata = {
   title: 'Wasp — Vos secrets, un seul endroit sûr',
-  description:
-    'Un coffre numérique privé pour organiser vos secrets et les partager sans e-mail.',
+  description: 'Un coffre numérique privé pour organiser vos secrets et les partager sans e-mail.',
   applicationName: 'Wasp',
   openGraph: {
     title: 'Wasp — Vos secrets, un seul endroit sûr',
@@ -21,26 +20,24 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#000000',
+  themeColor: '#fafafa',
 }
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await headers()
 
   return (
     <html
       lang="fr"
-      data-color-mode="dark"
+      data-color-mode="light"
       data-light-theme="light"
       data-dark-theme="dark"
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
-        <Providers><AppShell>{children}</AppShell></Providers>
+        <Providers>
+          <AppShell>{children}</AppShell>
+        </Providers>
       </body>
     </html>
   )
