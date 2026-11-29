@@ -9,13 +9,22 @@ import { estimatePassphraseStrength, generatePassphrase } from '@/src/crypto/pas
 import type { VaultRecord } from './vault-workspace'
 
 export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) => void }) {
-  const [passphrase, setPassphrase] = useState(() => generatePassphrase())
-  const [confirmation, setConfirmation] = useState(() => passphrase)
+  const [passphrase, setPassphrase] = useState('')
+  const [confirmation, setConfirmation] = useState('')
   const [pending, setPending] = useState<PendingVaultKey | null>(null)
   const [answers, setAnswers] = useState(['', '', ''])
   const [isWorking, setIsWorking] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [copiedGroup, setCopiedGroup] = useState<number | null>(null)
+
+  useEffect(() => {
+    const initial = generatePassphrase()
+    // Initialisation unique après montage : évite toute aléa SSR/client et toute boucle de rendu.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPassphrase(initial)
+
+    setConfirmation(initial)
+  }, [])
 
   useEffect(
     () => () => {
