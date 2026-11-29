@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import useSWR from 'swr'
 import { Button, Text } from '@primer/react'
-import { authClient } from '@/lib/auth-client'
 import { loadPreferences } from '@/lib/preferences'
 import { lockKeyStore, broadcastVaultLock } from '@/src/crypto/key-store'
 import { CommandPalette } from './command-palette'
@@ -46,15 +45,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     broadcastVaultLock()
     router.refresh()
   }, [router])
-
-  const signOut = useCallback(async () => {
-    lock()
-    const result = await authClient.signOut()
-    if (!result.error) {
-      router.replace('/')
-      router.refresh()
-    }
-  }, [lock, router])
 
   useEffect(() => {
     loadPreferences()
@@ -107,9 +97,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Text>
           <Button variant="invisible" onClick={lock}>
             {messages.nav.lock}
-          </Button>
-          <Button variant="invisible" onClick={() => void signOut()}>
-            {messages.nav.signOut}
           </Button>
         </div>
       </aside>
