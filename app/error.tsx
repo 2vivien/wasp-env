@@ -34,7 +34,7 @@ export default function ErrorPage({
           </div>
         )}
         {copied && (
-          <Text role="status" size="small">
+          <Text role="status" aria-live="polite" size="small">
             Identifiant copié.
           </Text>
         )}
