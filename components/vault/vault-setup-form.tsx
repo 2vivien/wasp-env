@@ -197,7 +197,8 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
           <Text>
             Cliquez sur un groupe ci-dessus : il est copié automatiquement. Collez-le ensuite dans
             le champ qui porte le même numéro. Exemple : « Groupe 1 » se remplit avec le contenu de
-            la ligne « 1 : … ». Cette vérification reste sur votre appareil.
+            la ligne « 1 : … ». Chaque groupe fait 4 caractères, sauf le dernier qui peut en faire
+            3. Cette vérification reste sur votre appareil.
           </Text>
           {pending.confirmationGroups.map((groupIndex, answerIndex) => (
             <label className="wasp-field" key={groupIndex}>
