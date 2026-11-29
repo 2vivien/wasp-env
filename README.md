@@ -22,7 +22,7 @@ Prérequis : Node.js 24, pnpm et un projet PostgreSQL/Neon configuré.
 4. Appliquer la migration : `pnpm db:migrate`.
 5. Démarrer avec `pnpm dev`.
 
-Commandes qualité : `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
+Commandes qualité : `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:coverage` (seuils 80 % / 95 %), `pnpm build`, `pnpm check:budgets` (JS gzip), `pnpm test:e2e`.
 
 ## Documentation
 
