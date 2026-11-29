@@ -253,11 +253,6 @@ export async function DELETE(request: Request, { params }: RouteContext) {
   })
   const revoked = result.revoked
   if (!revoked) return jsonNoStore({ error: { code: 'NOT_FOUND' } }, 404)
-  return jsonNoStore({
-    revoked: true,
-    rotationRequired: revoked.resourceType === 'project',
-    rotationJobId: result.jobId ?? null,
-  })
   const revokedShare = result.revoked
   if (revokedShare?.recipientId) {
     await notify({
@@ -268,4 +263,9 @@ export async function DELETE(request: Request, { params }: RouteContext) {
       targetId: revokedShare.resourceId,
     })
   }
+  return jsonNoStore({
+    revoked: true,
+    rotationRequired: revoked.resourceType === 'project',
+    rotationJobId: result.jobId ?? null,
+  })
 }
