@@ -324,6 +324,10 @@ body {
   object-fit: cover;
 }
 
+.wasp-topbar-account {
+  position: relative;
+}
+
 .wasp-sidebar-account-menu {
   position: absolute;
   top: 44px;
