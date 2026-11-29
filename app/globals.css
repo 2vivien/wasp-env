@@ -1503,3 +1503,12 @@ html[data-color-mode] body * {
   --fgColor-focus: var(--wasp-text);
   --focus-outlineColor: var(--wasp-text);
 }
+
+/* Tous les boutons Primer suivent la palette grise du produit. */
+html[data-color-mode] button[data-variant='primary'],
+html[data-color-mode] a[data-variant='primary'],
+html[data-color-mode] button[data-variant='danger'] {
+  border-color: var(--wasp-border-strong);
+  background: color-mix(in srgb, var(--wasp-border) 55%, var(--wasp-surface));
+  color: var(--wasp-text);
+}
