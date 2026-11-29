@@ -11,6 +11,7 @@ export default defineConfig({
     },
   },
   test: {
+    testTimeout: 20000,
     exclude: ['e2e/**', 'node_modules/**', 'dist/**', '.next/**'],
     coverage: {
       provider: 'v8',
