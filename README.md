@@ -18,7 +18,7 @@ Prérequis : Node.js 24, pnpm et un projet PostgreSQL/Neon configuré.
 
 1. Cloner le dépôt.
 2. Installer les dépendances avec `pnpm install --frozen-lockfile`.
-3. Copier `.env.example` vers `.env.development.local` et renseigner PostgreSQL, Better Auth et Google.
+3. Copier `.env.example` vers `.env` et renseigner **DATABASE_URL** (obligatoire), Better Auth et Google. Next.js charge `.env` automatiquement ; si `DATABASE_URL` est absente, le serveur s'arrête avec un message explicite.
 4. Appliquer la migration : `pnpm db:migrate`.
 5. Démarrer avec `pnpm dev`.
 
