@@ -100,6 +100,23 @@ export const reservedHandles = pgTable(
   (table) => [index('reserved_handles_until_idx').on(table.reservedUntil)],
 )
 
+export const notifications = pgTable(
+  'notifications',
+  {
+    id: text('id').primaryKey(),
+    userId: text('userId')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    message: text('message').notNull(),
+    targetKind: text('targetKind'),
+    targetId: text('targetId'),
+    readAt: timestamp('readAt', { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (table) => [index('notifications_user_created_idx').on(table.userId, table.createdAt)],
+)
+
 export const vaults = pgTable(
   'vaults',
   {
