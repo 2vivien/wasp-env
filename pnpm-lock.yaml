@@ -104,6 +104,9 @@ importers:
       lint-staged:
         specifier: ^17.6.2
         version: 17.6.2
+      pngjs:
+        specifier: ^7.0.0
+        version: 7.0.0
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -4032,6 +4035,13 @@ packages:
       }
     engines: { node: '>=10.13.0' }
 
+  pngjs@7.0.0:
+    resolution:
+      {
+        integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==,
+      }
+    engines: { node: '>=14.19.0' }
+
   possible-typed-array-names@1.1.0:
     resolution:
       {
@@ -7218,6 +7228,8 @@ snapshots:
       playwright-core: 1.65.1
 
   pngjs@5.0.0: {}
+
+  pngjs@7.0.0: {}
 
   possible-typed-array-names@1.1.0: {}
 

@@ -83,7 +83,7 @@ export function LoginPopupHost() {
         </button>
         <div className="wasp-login-art">
           <Image
-            src="/connexion.png"
+            src="/connexion-transparent.png"
             alt=""
             width={1600}
             height={1600}
