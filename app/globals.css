@@ -1642,3 +1642,76 @@ html[data-color-mode] button[data-variant='danger'] {
   border-radius: var(--wasp-radius-md);
   background: color-mix(in srgb, var(--wasp-border) 25%, var(--wasp-surface));
 }
+
+.wasp-topbar {
+  justify-content: flex-start;
+}
+
+.wasp-topbar-search {
+  margin-right: auto;
+}
+
+.wasp-notifications {
+  position: relative;
+}
+
+.wasp-notifications-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: var(--borderWidth-thin) solid var(--wasp-border);
+  border-radius: 50%;
+  background: var(--wasp-surface);
+  color: var(--wasp-text);
+  cursor: pointer;
+}
+
+.wasp-notifications-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--wasp-border-strong) 60%, var(--wasp-surface));
+  color: var(--wasp-text);
+  font-size: 10px;
+}
+
+.wasp-notifications-menu {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  z-index: 30;
+  width: 320px;
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wasp-space-2);
+  padding: var(--wasp-space-3);
+  border: var(--borderWidth-thin) solid var(--wasp-border-strong);
+  border-radius: var(--wasp-radius-md);
+  background: var(--wasp-surface);
+}
+
+.wasp-notifications-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--wasp-space-2);
+  border-bottom: var(--borderWidth-thin) solid var(--wasp-border);
+}
+
+.wasp-notifications-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wasp-space-1);
+  padding: var(--wasp-space-2);
+  border-radius: var(--wasp-radius-sm);
+  background: color-mix(in srgb, var(--wasp-border) 25%, var(--wasp-surface));
+}

@@ -12,6 +12,7 @@ import { lockKeyStore, broadcastVaultLock } from '@/src/crypto/key-store'
 import { CommandPalette } from './command-palette'
 import { MOBILE_ITEMS, SIDEBAR_ITEMS } from './nav-items'
 import { NavIcon } from './nav-icons'
+import { NotificationsBell } from './notifications-bell'
 import messages from '@/messages/fr.json'
 
 const PUBLIC_PREFIXES = [
@@ -144,6 +145,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             />
             <kbd>⌘K</kbd>
           </div>
+          <NotificationsBell />
           <div className="wasp-topbar-account">
             <button
               type="button"
