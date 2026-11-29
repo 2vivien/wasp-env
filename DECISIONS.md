@@ -32,6 +32,12 @@ The password, root, and vault keys stay in memory only. This does not replace au
 - **Alternative écartée :** RLS avec `current_setting` non positionné, non testable et non vérifié en CI.
 - **Réaffirmé le 27/11/2026 :** l'isolation est désormais couverte par `tests/idor.test.ts` sur la base de test en CI ; l'activation de RLS resterait une défense en profondeur nécessitant une identité par transaction, non présente dans le pool pg actuel.
 
+## 2026-11-29 — Notifications de partage
+
+- **Choix :** chaque invitation, acceptation, révocation et ouverture de lien crée une notification visible dans l'application ; un e-mail Brevo est envoyé seulement si `BREVO_API_KEY` et `BREVO_FROM_EMAIL` sont définis.
+- **Raison :** garder la notification utilisable sans service tiers, et permettre un branchement d'e-mail sans modifier le code quand les clés sont fournies. Aucun secret ni valeur n'est inclus dans le message.
+- **Alternative écartée :** dépendre de l'e-mail pour être notifié — le partage par lien n'a pas de destinataire identifié, et le service d'e-mail n'est pas encore configuré.
+
 ## 2026-11-29 — Clés de partage non configurées
 
 - **Choix :** `GET /api/me/keys` renvoie `200 { configured: false }` quand le compte n'a pas encore de matériel d'identité, au lieu d'un `404`.
