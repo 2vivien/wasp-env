@@ -37,7 +37,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         </Link>
         <div className="wasp-login-art">
           <Image
-            src="/auth.jpg"
+            src="/auth.png"
             alt=""
             width={1600}
             height={1600}
