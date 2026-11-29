@@ -326,8 +326,7 @@ body {
 
 .wasp-sidebar nav a:hover,
 .wasp-sidebar nav a[aria-current='page'] {
-  background: var(--wasp-surface-2);
-  box-shadow: inset 2px 0 0 var(--wasp-accent);
+  background: color-mix(in srgb, var(--wasp-border) 45%, var(--wasp-surface));
 }
 
 .wasp-sidebar-footer {
