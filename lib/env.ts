@@ -18,4 +18,15 @@ const serverEnvironment = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 })
 
-export const env = serverEnvironment.parse(process.env)
+const parsed = serverEnvironment.safeParse(process.env)
+if (!parsed.success) {
+  const missing = parsed.error.issues
+    .map((issue) => issue.path.join('.'))
+    .filter(Boolean)
+    .join(', ')
+  throw new Error(
+    `Configuration incomplète : ${missing}. Copiez .env.example vers .env puis renseignez ces variables.`,
+  )
+}
+
+export const env = parsed.data
