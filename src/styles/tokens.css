@@ -11,10 +11,10 @@
   --wasp-muted-light: #666666;
   --wasp-accent-light: #000000;
   --wasp-accent-fg-light: #ffffff;
-  --wasp-focus-light: #0070f3;
-  --wasp-success-light: #0070f3;
-  --wasp-warning-light: #a16400;
-  --wasp-danger-light: #e00000;
+  --wasp-focus-light: #000000;
+  --wasp-success-light: #000000;
+  --wasp-warning-light: #666666;
+  --wasp-danger-light: #000000;
 
   --wasp-bg-dark: #000000;
   --wasp-surface-dark: #0a0a0a;
@@ -25,10 +25,10 @@
   --wasp-muted-dark: #a1a1a1;
   --wasp-accent-dark: #ffffff;
   --wasp-accent-fg-dark: #000000;
-  --wasp-focus-dark: #3291ff;
-  --wasp-success-dark: #45c27c;
-  --wasp-warning-dark: #f5a623;
-  --wasp-danger-dark: #ff4d4f;
+  --wasp-focus-dark: #ffffff;
+  --wasp-success-dark: #ffffff;
+  --wasp-warning-dark: #a1a1a1;
+  --wasp-danger-dark: #ffffff;
 
   --wasp-radius-sm: 6px;
   --wasp-radius-md: 8px;
@@ -46,12 +46,6 @@
   --wasp-motion-fast: 120ms;
   --wasp-motion-base: 160ms;
   --wasp-easing: cubic-bezier(0.2, 0, 0, 1);
-
-  /* Couleurs de marque Google, identiques en clair et en sombre. */
-  --wasp-google-red: #ea4335;
-  --wasp-google-blue: #4285f4;
-  --wasp-google-yellow: #fbbc05;
-  --wasp-google-green: #34a853;
 }
 
 html[data-color-mode='light'],

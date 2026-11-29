@@ -1366,3 +1366,8 @@ html[data-sidebar='collapsed'] .wasp-sidebar-search {
 .wasp-board-card .wasp-inline-action button {
   min-height: 32px;
 }
+
+/* Palette autorisée : gris, blanc, noir. */
+a {
+  color: var(--wasp-text);
+}
