@@ -576,6 +576,7 @@ html[data-color-mode='light'] .wasp-hero-actions a[data-variant='primary'] {
 
 .wasp-login-footnote {
   color: var(--fgColor-muted);
+  text-align: center;
 }
 
 .wasp-login-card .wasp-login-footnote a {
