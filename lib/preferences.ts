@@ -13,7 +13,7 @@ export type Preferences = {
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
-  theme: 'dark',
+  theme: 'light',
   density: 'comfortable',
   sidebarCollapsed: false,
   idleMinutes: 15,
@@ -44,15 +44,20 @@ export function loadPreferences() {
   if (typeof window === 'undefined') return
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    current = raw ? { ...DEFAULT_PREFERENCES, ...(JSON.parse(raw) as Partial<Preferences>) } : DEFAULT_PREFERENCES
-  } catch { current = DEFAULT_PREFERENCES }
+    current = raw
+      ? { ...DEFAULT_PREFERENCES, ...(JSON.parse(raw) as Partial<Preferences>) }
+      : DEFAULT_PREFERENCES
+  } catch {
+    current = DEFAULT_PREFERENCES
+  }
   apply(current)
   emit()
 }
 
 export function savePreferences(patch: Partial<Preferences>) {
   current = { ...current, ...patch }
-  if (typeof window !== 'undefined') window.localStorage.setItem(STORAGE_KEY, JSON.stringify(current))
+  if (typeof window !== 'undefined')
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(current))
   apply(current)
   emit()
 }
@@ -60,7 +65,9 @@ export function savePreferences(patch: Partial<Preferences>) {
 export const preferencesStore = {
   subscribe(listener: () => void) {
     listeners.add(listener)
-    return () => { listeners.delete(listener) }
+    return () => {
+      listeners.delete(listener)
+    }
   },
   getSnapshot: () => current,
   getServerSnapshot: () => DEFAULT_PREFERENCES,
