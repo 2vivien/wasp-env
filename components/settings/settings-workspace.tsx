@@ -1,8 +1,9 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { Button, Heading, Text, TextInput } from '@primer/react'
+import { Button, Heading, Text, TextInput, Textarea } from '@primer/react'
 import { preferencesStore, savePreferences, type Preferences } from '@/lib/preferences'
 import { SecurityBackup } from '@/components/security/security-backup'
 import { IdentityKeyMaintenance } from '@/components/security/identity-key-maintenance'
@@ -15,12 +16,19 @@ import {
   ShieldIcon,
 } from '@primer/octicons-react'
 
+type Profile = {
+  handle: string | null
+  displayName: string | null
+  avatarUrl: string | null
+  bio: string | null
+}
+
 export function SettingsWorkspace({
-  userEmail,
-  userHandle,
+  user,
+  profile,
 }: {
-  userEmail: string
-  userHandle: string | null
+  user: { name: string; email: string; image: string | null }
+  profile: Profile | null
 }) {
   const preferences = useSyncExternalStore(
     preferencesStore.subscribe,
@@ -28,6 +36,46 @@ export function SettingsWorkspace({
     preferencesStore.getServerSnapshot,
   )
   const update = (patch: Partial<Preferences>) => savePreferences(patch)
+  const [displayName, setDisplayName] = useState(profile?.displayName ?? '')
+  const [handle, setHandle] = useState(profile?.handle ?? '')
+  const [bio, setBio] = useState(profile?.bio ?? '')
+  const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function saveAccount() {
+    setBusy(true)
+    setStatus('')
+    try {
+      const response = await fetch('/api/me/profile', {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ displayName: displayName.trim() || null, bio: bio || null }),
+      })
+      if (!response.ok) throw new Error('Profil non enregistré')
+
+      if (handle && handle !== profile?.handle) {
+        const handleResponse = await fetch('/api/me/handle', {
+          method: 'PUT',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ handle }),
+        })
+        if (!handleResponse.ok) {
+          const body = (await handleResponse.json()) as { error?: { code?: string } }
+          setStatus(
+            body.error?.code === 'HANDLE_CHANGE_COOLDOWN'
+              ? 'Le nom d’utilisateur est modifiable une fois tous les 30 jours.'
+              : 'Nom d’utilisateur indisponible ou invalide.',
+          )
+          return
+        }
+      }
+      setStatus('Compte mis à jour.')
+    } catch {
+      setStatus('Mise à jour impossible. Réessayez.')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <section className="wasp-dashboard-content wasp-settings" aria-labelledby="settings-title">
@@ -37,12 +85,23 @@ export function SettingsWorkspace({
       <div className="wasp-settings-layout">
         <aside className="wasp-settings-menu" aria-label="Sections des réglages">
           <div className="wasp-settings-menu-profile">
-            <span className="wasp-settings-avatar">
-              <PersonIcon size={20} aria-hidden="true" />
-            </span>
+            {user.image ? (
+              <Image
+                src={user.image}
+                alt=""
+                width={44}
+                height={44}
+                unoptimized
+                className="wasp-user-avatar"
+              />
+            ) : (
+              <span className="wasp-settings-avatar">
+                <PersonIcon size={20} aria-hidden="true" />
+              </span>
+            )}
             <div>
-              <Text size="small">{userHandle ? `@${userHandle}` : 'Profil'}</Text>
-              <Text size="small">{userEmail}</Text>
+              <Text size="small">{profile?.handle ?? user.name}</Text>
+              <Text size="small">{user.email}</Text>
             </div>
           </div>
           <nav className="wasp-settings-menu-nav">
@@ -78,14 +137,60 @@ export function SettingsWorkspace({
               Compte
             </Heading>
             <div className="wasp-settings-identity">
-              <span className="wasp-settings-avatar">
-                <PersonIcon size={20} aria-hidden="true" />
-              </span>
+              {user.image ? (
+                <Image
+                  src={user.image}
+                  alt=""
+                  width={44}
+                  height={44}
+                  unoptimized
+                  className="wasp-user-avatar"
+                />
+              ) : (
+                <span className="wasp-settings-avatar">
+                  <PersonIcon size={20} aria-hidden="true" />
+                </span>
+              )}
               <div>
-                <Text size="small">{userHandle ? `@${userHandle}` : 'Profil'}</Text>
-                <Text size="small">{userEmail}</Text>
+                <Text size="small">{displayName || user.name}</Text>
+                <Text size="small">{user.email}</Text>
               </div>
             </div>
+            <label className="wasp-field">
+              <span>Nom affiché</span>
+              <TextInput
+                value={displayName}
+                maxLength={50}
+                onChange={(event) => setDisplayName(event.target.value)}
+              />
+            </label>
+            <label className="wasp-field">
+              <span>Nom d’utilisateur</span>
+              <TextInput
+                value={handle}
+                maxLength={20}
+                onChange={(event) => setHandle(event.target.value)}
+              />
+            </label>
+            <label className="wasp-field">
+              <span>Biographie</span>
+              <Textarea
+                value={bio}
+                maxLength={160}
+                rows={3}
+                onChange={(event) => setBio(event.target.value)}
+              />
+            </label>
+            <div className="wasp-inline-action">
+              <Button variant="default" disabled={busy} onClick={() => void saveAccount()}>
+                {busy ? 'Enregistrement…' : 'Enregistrer le profil'}
+              </Button>
+            </div>
+            {status && (
+              <Text size="small" role="status">
+                {status}
+              </Text>
+            )}
           </section>
 
           <section className="wasp-vault-card" id="apparence" aria-labelledby="appearance-title">

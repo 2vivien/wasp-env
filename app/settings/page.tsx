@@ -11,9 +11,24 @@ export default async function SettingsPage() {
   const session = await getCurrentSession()
   if (!session?.user) redirect('/login?callbackURL=%2Fsettings')
   const [profile] = await db
-    .select({ handle: profiles.handle })
+    .select({
+      handle: profiles.handle,
+      displayName: profiles.displayName,
+      avatarUrl: profiles.avatarUrl,
+      bio: profiles.bio,
+    })
     .from(profiles)
     .where(eq(profiles.userId, session.user.id))
     .limit(1)
-  return <SettingsWorkspace userEmail={session.user.email} userHandle={profile?.handle ?? null} />
+
+  return (
+    <SettingsWorkspace
+      user={{
+        name: session.user.name,
+        email: session.user.email,
+        image: session.user.image ?? null,
+      }}
+      profile={profile ?? null}
+    />
+  )
 }
