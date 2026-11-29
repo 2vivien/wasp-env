@@ -580,6 +580,11 @@ html[data-color-mode='light'] .wasp-hero-actions a[data-variant='primary'] {
   color: var(--fgColor-muted);
 }
 
+.wasp-login-card .wasp-login-footnote a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .wasp-dashboard {
   width: min(100% - 48px, 1120px);
   min-height: 100svh;
