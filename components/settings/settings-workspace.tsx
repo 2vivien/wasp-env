@@ -3,7 +3,7 @@
 import { useSyncExternalStore, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Button, Heading, Text, TextInput, Textarea } from '@primer/react'
+import { Button, Heading, Text, TextInput, Textarea, ToggleSwitch } from '@primer/react'
 import { preferencesStore, savePreferences, type Preferences } from '@/lib/preferences'
 import { SecurityBackup } from '@/components/security/security-backup'
 import { IdentityKeyMaintenance } from '@/components/security/identity-key-maintenance'
@@ -37,7 +37,6 @@ export function SettingsWorkspace({
   )
   const update = (patch: Partial<Preferences>) => savePreferences(patch)
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '')
-  const [handle, setHandle] = useState(profile?.handle ?? '')
   const [bio, setBio] = useState(profile?.bio ?? '')
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
@@ -53,22 +52,6 @@ export function SettingsWorkspace({
       })
       if (!response.ok) throw new Error('Profil non enregistré')
 
-      if (handle && handle !== profile?.handle) {
-        const handleResponse = await fetch('/api/me/handle', {
-          method: 'PUT',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ handle }),
-        })
-        if (!handleResponse.ok) {
-          const body = (await handleResponse.json()) as { error?: { code?: string } }
-          setStatus(
-            body.error?.code === 'HANDLE_CHANGE_COOLDOWN'
-              ? 'Le nom d’utilisateur est modifiable une fois tous les 30 jours.'
-              : 'Nom d’utilisateur indisponible ou invalide.',
-          )
-          return
-        }
-      }
       setStatus('Compte mis à jour.')
     } catch {
       setStatus('Mise à jour impossible. Réessayez.')
@@ -104,6 +87,9 @@ export function SettingsWorkspace({
               <Text size="small">{user.email}</Text>
             </div>
           </div>
+          <div className="wasp-settings-menu-footer">
+            <SignOutButton />
+          </div>
           <nav className="wasp-settings-menu-nav">
             <a href="#compte">
               <PersonIcon size={16} aria-hidden="true" />
@@ -126,9 +112,6 @@ export function SettingsWorkspace({
               <ChevronRightIcon size={16} aria-hidden="true" />
             </a>
           </nav>
-          <div className="wasp-settings-menu-footer">
-            <SignOutButton />
-          </div>
         </aside>
 
         <div className="wasp-settings-panels">
@@ -152,8 +135,9 @@ export function SettingsWorkspace({
                 </span>
               )}
               <div>
-                <Text size="small">{displayName || user.name}</Text>
-                <Text size="small">{user.email}</Text>
+                <Text size="small">
+                  {displayName || user.name} · {user.email}
+                </Text>
               </div>
             </div>
             <label className="wasp-field">
@@ -162,14 +146,6 @@ export function SettingsWorkspace({
                 value={displayName}
                 maxLength={50}
                 onChange={(event) => setDisplayName(event.target.value)}
-              />
-            </label>
-            <label className="wasp-field">
-              <span>Nom d’utilisateur</span>
-              <TextInput
-                value={handle}
-                maxLength={20}
-                onChange={(event) => setHandle(event.target.value)}
               />
             </label>
             <label className="wasp-field">
@@ -220,15 +196,20 @@ export function SettingsWorkspace({
                 <option value="compact">Compact</option>
               </select>
             </label>
-            <label className="wasp-field">
-              <span>Barre latérale repliée</span>
-              <input
-                type="checkbox"
+            <div className="wasp-settings-row" id="sidebar-collapsed-label">
+              <Text>Barre latérale repliée</Text>
+              <ToggleSwitch
+                aria-labelledby="sidebar-collapsed-label"
                 checked={preferences.sidebarCollapsed}
-                onChange={(event) => update({ sidebarCollapsed: event.target.checked })}
+                onChange={(checked) => update({ sidebarCollapsed: checked })}
               />
+            </div>
+            <label className="wasp-field">
+              <span>Langue de l’interface</span>
+              <select value={preferences.language} onChange={() => update({ language: 'fr' })}>
+                <option value="fr">Français</option>
+              </select>
             </label>
-            <Text size="small">Langue : Français. Prêt pour l’anglais.</Text>
           </section>
 
           <section className="wasp-vault-card" id="securite" aria-labelledby="security-title">
@@ -265,14 +246,14 @@ export function SettingsWorkspace({
                 onChange={(event) => update({ clipboardSeconds: Number(event.target.value) })}
               />
             </label>
-            <label className="wasp-field">
-              <span>Remasquer à la perte de focus</span>
-              <input
-                type="checkbox"
+            <div className="wasp-settings-row" id="remask-blur-label">
+              <Text>Remasquer à la perte de focus</Text>
+              <ToggleSwitch
+                aria-labelledby="remask-blur-label"
                 checked={preferences.remaskOnBlur}
-                onChange={(event) => update({ remaskOnBlur: event.target.checked })}
+                onChange={(checked) => update({ remaskOnBlur: checked })}
               />
-            </label>
+            </div>
             <IdentityKeyMaintenance />
             <div className="wasp-inline-action">
               <Button as={Link} href="/security">

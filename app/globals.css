@@ -1346,8 +1346,19 @@ html[data-color-mode='light'] .wasp-login-card a:not(.wasp-wordmark) {
 }
 
 .wasp-settings-menu-footer {
-  padding-top: var(--wasp-space-3);
-  border-top: var(--borderWidth-thin) solid var(--wasp-border);
+  padding-bottom: var(--wasp-space-3);
+  border-bottom: var(--borderWidth-thin) solid var(--wasp-border);
+}
+
+.wasp-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wasp-space-4);
+  padding: var(--wasp-space-3);
+  border: var(--borderWidth-thin) solid var(--wasp-border);
+  border-radius: var(--wasp-radius-sm);
+  background: color-mix(in srgb, var(--wasp-border) 30%, var(--wasp-surface));
 }
 
 .wasp-settings-panels {
