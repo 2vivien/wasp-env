@@ -3,7 +3,7 @@
 import { useSyncExternalStore, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Button, Heading, Text, TextInput, Textarea, ToggleSwitch } from '@primer/react'
+import { Button, Heading, Text, TextInput, ToggleSwitch } from '@primer/react'
 import { ChevronRightIcon, PersonIcon } from '@primer/octicons-react'
 import { preferencesStore, savePreferences, type Preferences } from '@/lib/preferences'
 import { SecurityBackup } from '@/components/security/security-backup'
@@ -31,7 +31,6 @@ export function SettingsWorkspace({
   )
   const update = (patch: Partial<Preferences>) => savePreferences(patch)
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '')
-  const [bio, setBio] = useState(profile?.bio ?? '')
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -42,7 +41,7 @@ export function SettingsWorkspace({
       const response = await fetch('/api/me/profile', {
         method: 'PATCH',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ displayName: displayName.trim() || null, bio: bio || null }),
+        body: JSON.stringify({ displayName: displayName.trim() || null }),
       })
       if (!response.ok) throw new Error('Profil non enregistré')
       setStatus('Compte mis à jour.')
@@ -75,7 +74,7 @@ export function SettingsWorkspace({
             </span>
           )}
           <div>
-            <Text>{profile?.handle ?? user.name}</Text>
+            <Text>{user.name}</Text>
             <Text size="small">{user.email}</Text>
           </div>
         </div>
@@ -147,16 +146,6 @@ export function SettingsWorkspace({
             />
           </div>
           <div className="wasp-settings-row">
-            <Text>Biographie</Text>
-            <Textarea
-              aria-label="Biographie"
-              value={bio}
-              maxLength={160}
-              rows={2}
-              onChange={(event) => setBio(event.target.value)}
-            />
-          </div>
-          <div className="wasp-settings-row">
             <Button variant="default" disabled={busy} onClick={() => void saveAccount()}>
               {busy ? 'Enregistrement…' : 'Enregistrer le profil'}
             </Button>
@@ -177,9 +166,6 @@ export function SettingsWorkspace({
           <Link className="wasp-settings-link" href="/conditions">
             Conditions d’utilisation <ChevronRightIcon size={16} aria-hidden="true" />
           </Link>
-          <div className="wasp-settings-row">
-            <SignOutButton />
-          </div>
         </div>
 
         <Text className="wasp-settings-group-label">Sécurité</Text>
@@ -223,6 +209,10 @@ export function SettingsWorkspace({
         <Text className="wasp-settings-group-label">Données</Text>
         <div className="wasp-settings-group wasp-settings-group-flat">
           <SecurityBackup />
+        </div>
+
+        <div className="wasp-settings-signout">
+          <SignOutButton />
         </div>
       </div>
     </section>

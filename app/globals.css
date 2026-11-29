@@ -1602,3 +1602,22 @@ html[data-color-mode] button[data-variant='danger'] {
 .wasp-settings-group.wasp-settings-group-flat .wasp-vault-card {
   padding: 0;
 }
+
+/* Champs un peu plus hauts et déconnexion visible en bas des réglages. */
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+select,
+textarea {
+  min-height: 44px;
+}
+
+.wasp-settings-signout {
+  margin-top: var(--wasp-space-8);
+  padding-top: var(--wasp-space-6);
+  border-top: var(--borderWidth-thin) solid var(--wasp-border);
+}
+
+.wasp-settings-signout button {
+  border: var(--borderWidth-thin) solid #d93025;
+  background: transparent;
+  color: #d93025;
+}
