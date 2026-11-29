@@ -1,5 +1,6 @@
 import NextLink from 'next/link'
 import { Button, Heading, Link, Text } from '@primer/react'
+import { LoginPopupHost } from '@/components/auth/login-popup-host'
 
 export function WaspLanding() {
   return (
@@ -10,7 +11,7 @@ export function WaspLanding() {
         </NextLink>
         <nav className="wasp-header-actions" aria-label="Navigation principale">
           <Link href="#security">Sécurité</Link>
-          <Button as="a" href="/login" variant="default">
+          <Button as="a" href="/?login=1" variant="default">
             Se connecter
           </Button>
         </nav>
@@ -23,11 +24,11 @@ export function WaspLanding() {
             Vos secrets. Un seul endroit sûr.
           </Heading>
           <Text className="wasp-hero-description">
-            Un coffre chiffré dans votre navigateur, pour organiser vos accès et
-            les partager sans e-mail.
+            Un coffre chiffré dans votre navigateur, pour organiser vos accès et les partager sans
+            e-mail.
           </Text>
           <div className="wasp-hero-actions">
-            <Button as="a" href="/login" variant="primary">
+            <Button as="a" href="/?login=1" variant="primary">
               Continuer avec Google
             </Button>
             <Link href="#security">En savoir plus</Link>
@@ -36,11 +37,7 @@ export function WaspLanding() {
         <WorkspacePreview />
       </section>
 
-      <section
-        className="wasp-features"
-        id="security"
-        aria-label="Principes de sécurité"
-      >
+      <section className="wasp-features" id="security" aria-label="Principes de sécurité">
         <Feature
           title="Chiffré avant l’envoi"
           description="Les valeurs sont chiffrées dans le navigateur. Le serveur ne reçoit que des données chiffrées."
@@ -59,6 +56,7 @@ export function WaspLanding() {
         <span>Wasp · Coffre numérique privé</span>
         <Link href="#security">Modèle de sécurité</Link>
       </footer>
+      <LoginPopupHost />
     </main>
   )
 }

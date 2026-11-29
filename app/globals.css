@@ -418,6 +418,37 @@ body {
   font-size: var(--text-body-size-small);
 }
 
+.wasp-login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--wasp-text) 55%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.wasp-login-dialog {
+  position: relative;
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--wasp-space-6);
+  padding: var(--wasp-space-8);
+  border: var(--borderWidth-thin) solid var(--wasp-border-strong);
+  border-radius: var(--wasp-radius-md);
+  background: var(--wasp-surface);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--wasp-text) 16%, transparent);
+}
+
+.wasp-login-dialog button[data-variant='default'] {
+  border-color: var(--wasp-text);
+  background: var(--wasp-surface);
+  color: var(--wasp-text);
+}
+
 .wasp-login-wrap {
   min-height: 100vh;
   display: grid;

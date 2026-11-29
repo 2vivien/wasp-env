@@ -1,15 +1,10 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import { XIcon } from '@primer/octicons-react'
-import { Text } from '@primer/react'
-import { auth } from '@/lib/auth'
-import { safeCallbackPath } from '@/lib/auth/paths'
-import { GoogleSignInButton } from '@/components/auth/google-sign-in-button'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { auth } from '@/lib/auth'
+import { safeCallbackPath } from '@/lib/auth/paths'
 
 type LoginPageProps = {
-  searchParams: Promise<{ error?: string; callbackURL?: string | string[] }>
+  searchParams: Promise<{ error?: string | string[]; callbackURL?: string | string[] }>
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
@@ -20,42 +15,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const session = await auth.api.getSession({ headers: await headers() })
   if (session?.user) redirect(callbackPath)
 
-  const errorMessage =
-    query.error === 'access_denied' || query.error === 'cancelled'
-      ? 'Connexion annulée.'
-      : query.error === 'email_not_verified'
-        ? 'Ce compte Google n’est pas vérifié.'
-        : query.error
-          ? 'Connexion impossible. Réessayez.'
-          : null
-
-  return (
-    <main className="wasp-login-wrap">
-      <section className="wasp-login-card wasp-login-popup" aria-label="Connexion">
-        <Link href="/" className="wasp-login-close" aria-label="Fermer la connexion">
-          <XIcon size={20} />
-        </Link>
-        <div className="wasp-login-art">
-          <Image
-            src="/auth.png"
-            alt=""
-            width={1600}
-            height={1600}
-            priority
-            className="wasp-login-art-image"
-          />
-        </div>
-        <GoogleSignInButton callbackURL={callbackPath} />
-        {errorMessage && (
-          <Text role="alert" className="wasp-auth-error">
-            {errorMessage}
-          </Text>
-        )}
-        <Text size="small" className="wasp-login-footnote">
-          En vous connectant, vous gardez le contrôle de vos clés de chiffrement et vous acceptez
-          nos <Link href="/conditions">conditions d’utilisation</Link>.
-        </Text>
-      </section>
-    </main>
-  )
+  const params = new URLSearchParams({ login: '1', callbackURL: callbackPath })
+  const code = typeof query.error === 'string' ? query.error : undefined
+  if (code) params.set('error', code)
+  redirect(`/?${params.toString()}`)
 }
