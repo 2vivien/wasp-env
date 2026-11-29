@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import useSWR from 'swr'
 import { Button, Text } from '@primer/react'
+import { PersonIcon } from '@primer/octicons-react'
 import { loadPreferences } from '@/lib/preferences'
 import { lockKeyStore, broadcastVaultLock } from '@/src/crypto/key-store'
 import { CommandPalette } from './command-palette'
@@ -75,10 +76,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link className="wasp-sidebar-brand" href="/dashboard">
           Wasp
         </Link>
-        <button type="button" className="wasp-sidebar-search" onClick={() => setPaletteOpen(true)}>
-          <Text>{messages.nav.search}</Text>
-          <kbd>⌘K</kbd>
-        </button>
         <nav>
           <ul>
             {SIDEBAR_ITEMS.map((item) => (
@@ -92,9 +89,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </ul>
         </nav>
         <div className="wasp-sidebar-footer">
-          <Text size="small">
-            {profile.data?.profile?.handle ? `@${profile.data.profile.handle}` : 'Profil'}
-          </Text>
+          <div className="wasp-sidebar-identity">
+            <span className="wasp-settings-avatar">
+              <PersonIcon size={20} aria-hidden="true" />
+            </span>
+            <div>
+              <Text size="small">{profile.data?.profile?.handle ?? 'Profil'}</Text>
+              <Text size="small">Compte personnel</Text>
+            </div>
+          </div>
           <Button variant="invisible" onClick={lock}>
             {messages.nav.lock}
           </Button>
@@ -105,7 +108,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Button variant="invisible" onClick={() => setPaletteOpen(true)}>
             {messages.nav.search} <kbd>⌘K</kbd>
           </Button>
-          <Text size="small">Coffre chiffré</Text>
         </header>
         <main className="wasp-app-content">{children}</main>
       </div>
