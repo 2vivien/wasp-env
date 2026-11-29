@@ -43,6 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
   const profile = useSWR('/api/me', fetchMe, { revalidateOnFocus: false })
 
   const lock = useCallback(() => {
@@ -126,9 +127,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="wasp-app-main">
         <header className="wasp-topbar">
-          <Button variant="invisible" onClick={() => setPaletteOpen(true)}>
-            {messages.nav.search} <kbd>⌘K</kbd>
-          </Button>
+          <div className="wasp-topbar-search">
+            <input
+              type="search"
+              aria-label={messages.nav.search}
+              placeholder={`${messages.nav.search}…`}
+              value={searchQuery}
+              onFocus={() => setPaletteOpen(true)}
+              onChange={(event) => {
+                setSearchQuery(event.target.value)
+                setPaletteOpen(true)
+              }}
+            />
+            <kbd>⌘K</kbd>
+          </div>
         </header>
         <main className="wasp-app-content">{children}</main>
       </div>
@@ -143,7 +155,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         ))}
       </nav>
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        initialQuery={searchQuery}
+      />
     </div>
   )
 }

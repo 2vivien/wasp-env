@@ -399,6 +399,30 @@ body {
   background: var(--wasp-surface-2);
 }
 
+.wasp-topbar-search {
+  display: flex;
+  align-items: center;
+  gap: var(--wasp-space-2);
+  min-height: 36px;
+  padding: 0 var(--wasp-space-3);
+  border: var(--borderWidth-thin) solid var(--wasp-border-strong);
+  border-radius: var(--wasp-radius-sm);
+  background: var(--wasp-surface);
+}
+
+.wasp-topbar-search input {
+  width: min(360px, 40vw);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--wasp-text);
+  font: inherit;
+}
+
+.wasp-topbar-search input::placeholder {
+  color: var(--wasp-muted);
+}
+
 .wasp-app-content {
   width: min(100%, 1200px);
   margin: 0 auto;
