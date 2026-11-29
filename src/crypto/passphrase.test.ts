@@ -19,6 +19,16 @@ describe('phrase secrète générée localement', () => {
   })
 })
 
+describe('stabilité de la génération', () => {
+  it('produit cent phrases consécutives classées Forte', () => {
+    for (let index = 0; index < 100; index += 1) {
+      const passphrase = generatePassphrase()
+      expect(passphrase.split(' ')).toHaveLength(6)
+      expect(estimatePassphraseStrength(passphrase).label).toBe('Forte')
+    }
+  })
+})
+
 describe('estimation de force', () => {
   it('classe une phrase générée comme forte et une phrase courte comme faible', () => {
     expect(estimatePassphraseStrength(generatePassphrase(() => new Uint8Array([7]))).label).toBe(
