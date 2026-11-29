@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { hasValidMutationHeaders, jsonNoStore } from '@/lib/api'
 import { getCurrentSession } from '@/lib/auth/session'
 import { db } from '@/lib/db'
+import { notify } from '@/lib/notifications'
 import {
   auditLogs,
   envFiles,
@@ -164,19 +165,24 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       resourceType: scopedShares.resourceType,
     })
   if (!accepted) return jsonNoStore({ error: { code: 'NOT_FOUND' } }, 404)
-  await db
-    .insert(auditLogs)
-    .values({
-      id: crypto.randomUUID(),
-      actorId: session.user.id,
-      vaultId: accepted.vaultId,
-      event:
-        accepted.resourceType === 'secret'
-          ? 'scoped_secret_share_accepted'
-          : 'scoped_project_share_accepted',
-      targetKind: accepted.resourceType,
-      targetId: accepted.resourceId,
-    })
+  await db.insert(auditLogs).values({
+    id: crypto.randomUUID(),
+    actorId: session.user.id,
+    vaultId: accepted.vaultId,
+    event:
+      accepted.resourceType === 'secret'
+        ? 'scoped_secret_share_accepted'
+        : 'scoped_project_share_accepted',
+    targetKind: accepted.resourceType,
+    targetId: accepted.resourceId,
+  })
+  await notify({
+    userId: accepted.ownerId,
+    kind: 'share_accepted',
+    message: `Votre partage de ${accepted.resourceType === 'secret' ? 'secret' : 'projet'} a été accepté.`,
+    targetKind: accepted.resourceType,
+    targetId: accepted.resourceId,
+  })
   return jsonNoStore({ accepted: true })
 }
 
@@ -216,6 +222,7 @@ export async function DELETE(request: Request, { params }: RouteContext) {
         resourceId: scopedShares.resourceId,
         resourceType: scopedShares.resourceType,
         keyVersion: scopedShares.keyVersion,
+        recipientId: scopedShares.recipientId,
       })
     if (!revoked) return
     result.revoked = revoked
@@ -250,4 +257,13 @@ export async function DELETE(request: Request, { params }: RouteContext) {
     rotationRequired: revoked.resourceType === 'project',
     rotationJobId: result.jobId ?? null,
   })
+  if (revoked.recipientId) {
+    await notify({
+      userId: revoked.recipientId,
+      kind: 'share_revoked',
+      message: `L’accès qui vous a été partagé (${revoked.resourceType}) a été révoqué.`,
+      targetKind: revoked.resourceType,
+      targetId: revoked.resourceId,
+    })
+  }
 }
