@@ -422,6 +422,8 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
+  background: color-mix(in srgb, var(--wasp-bg) 88%, transparent);
+  backdrop-filter: blur(6px);
 }
 
 .wasp-state-wrap {
@@ -460,6 +462,41 @@ body {
   padding: 32px;
   border: var(--borderWidth-thin) solid var(--borderColor-default);
   border-radius: var(--borderRadius-medium);
+}
+
+.wasp-login-popup {
+  position: relative;
+  width: min(100%, 520px);
+  background: var(--wasp-surface);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--wasp-text) 12%, transparent);
+}
+
+.wasp-login-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--fgColor-muted);
+}
+
+.wasp-login-art {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--borderWidth-thin) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-small);
+  background: var(--wasp-surface);
+}
+
+.wasp-login-art-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .wasp-login-card h1 {
