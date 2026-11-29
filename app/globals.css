@@ -298,6 +298,18 @@ body {
   display: flex;
   align-items: center;
   gap: var(--wasp-space-3);
+  min-width: 0;
+}
+
+.wasp-sidebar-identity div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wasp-sidebar-identity span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .wasp-sidebar-search,
