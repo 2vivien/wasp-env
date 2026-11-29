@@ -10,6 +10,7 @@ import { loadPreferences } from '@/lib/preferences'
 import { lockKeyStore, broadcastVaultLock } from '@/src/crypto/key-store'
 import { CommandPalette } from './command-palette'
 import { MOBILE_ITEMS, SIDEBAR_ITEMS } from './nav-items'
+import { NavIcon } from './nav-icons'
 import messages from '@/messages/fr.json'
 
 const PUBLIC_PREFIXES = [
@@ -93,7 +94,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {SIDEBAR_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
-                  {messages.nav[item.key]}
+                  <NavIcon itemKey={item.key} />
+                  <span>{messages.nav[item.key]}</span>
                 </Link>
               </li>
             ))}
