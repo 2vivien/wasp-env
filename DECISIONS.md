@@ -32,6 +32,12 @@ The password, root, and vault keys stay in memory only. This does not replace au
 - **Alternative écartée :** RLS avec `current_setting` non positionné, non testable et non vérifié en CI.
 - **Réaffirmé le 27/11/2026 :** l'isolation est désormais couverte par `tests/idor.test.ts` sur la base de test en CI ; l'activation de RLS resterait une défense en profondeur nécessitant une identité par transaction, non présente dans le pool pg actuel.
 
+## 2026-11-29 — Clés de partage non configurées
+
+- **Choix :** `GET /api/me/keys` renvoie `200 { configured: false }` quand le compte n'a pas encore de matériel d'identité, au lieu d'un `404`.
+- **Raison :** éviter une erreur console et les retries SWR sur un état normal (compte sans partage) ; les trois clients concernés gèrent ce cas.
+- **Alternative écartée :** conserver le 404, qui était correct sémantiquement mais bruyant et interprété comme une panne par les outils de debug.
+
 ## 2026-11-29 — Estimation de force de la phrase secrète
 
 - **Choix :** estimation locale (longueur, diversité, mots, motifs répétitifs) avec score ≥ 3 requis, et génération de six mots via `crypto.getRandomValues`.
