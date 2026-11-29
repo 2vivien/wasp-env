@@ -175,7 +175,7 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
           ))}
         </code>
         {copiedGroup !== null && (
-          <Text size="small" role="status">
+          <Text size="small" role="status" aria-live="polite">
             Groupe {copiedGroup} copié. Collez-le dans le champ correspondant.
           </Text>
         )}
