@@ -10,5 +10,5 @@ test('la page publique et la santé répondent', async ({ page, request }) => {
 
 test('une route privée redirige vers la connexion', async ({ page }) => {
   await page.goto('/dashboard')
-  await expect(page).toHaveURL(/\/login\?callbackURL=%2Fdashboard/)
+  await expect(page).toHaveURL(/\/\?login=1&callbackURL=%2Fdashboard/)
 })
