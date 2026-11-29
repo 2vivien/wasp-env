@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { dotenvSourceFromNodes, exportDotenv, parseDotenv, replaceDotenvLine } from './dotenv'
 
+describe('cas limites explicites', () => {
+  it('conserve BOM, CRLF mélangés et commentaires en fin de ligne', () => {
+    const source = '\uFEFFexport A=1\r\n# note\rB="x=y"\nC=3 # fin\n'
+    const document = parseDotenv(source)
+    expect(dotenvSourceFromNodes(document.nodes)).toBe(source)
+    expect(exportDotenv(document)).toBe(source)
+    expect(document.variableNames).toEqual(['A', 'B', 'C'])
+  })
+})
+
 describe('édition virtualisée des lignes', () => {
   it('reconstruit la source sans altérer les fins de ligne', () => {
     for (const source of ['A=1\nB=2\n', 'A=1\r\nB=2\r\n', 'A=1\rB=2\r', '# c\nA="x\ny"\n']) {
