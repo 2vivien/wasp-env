@@ -1188,6 +1188,11 @@ html[data-color-mode='light'] .wasp-hero-actions a[data-variant='primary'] {
   background: color-mix(in srgb, var(--wasp-border) 45%, var(--wasp-surface));
 }
 
+.wasp-settings-menu-nav a svg:last-child {
+  margin-left: auto;
+  color: var(--wasp-muted);
+}
+
 .wasp-settings-menu-footer {
   padding-top: var(--wasp-space-3);
   border-top: var(--borderWidth-thin) solid var(--wasp-border);
