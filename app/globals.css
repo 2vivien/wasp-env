@@ -646,18 +646,18 @@ body {
   object-fit: contain;
 }
 
-.wasp-login-google-button {
+.wasp-login-dialog button.wasp-login-google-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--wasp-space-3);
   white-space: nowrap;
   border-color: var(--wasp-border-strong);
-  background: color-mix(in srgb, var(--wasp-text) 78%, var(--wasp-surface));
+  background: color-mix(in srgb, var(--wasp-text) 88%, var(--wasp-surface));
   color: var(--wasp-surface);
 }
 
-.wasp-login-google-button svg {
+.wasp-login-dialog button.wasp-login-google-button svg {
   flex: none;
 }
 
