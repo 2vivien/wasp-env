@@ -46,6 +46,12 @@
   --wasp-motion-fast: 120ms;
   --wasp-motion-base: 160ms;
   --wasp-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Couleurs de marque Google, identiques en clair et en sombre. */
+  --wasp-google-red: #ea4335;
+  --wasp-google-blue: #4285f4;
+  --wasp-google-yellow: #fbbc05;
+  --wasp-google-green: #34a853;
 }
 
 html[data-color-mode='light'],

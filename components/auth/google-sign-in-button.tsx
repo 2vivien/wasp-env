@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { Button, Text } from '@primer/react'
 import { authClient } from '@/lib/auth-client'
+import { GoogleIcon } from './google-icon'
 
 export function GoogleSignInButton({ callbackURL }: { callbackURL: string }) {
   const [isLoading, setIsLoading] = useState(false)
@@ -27,11 +27,19 @@ export function GoogleSignInButton({ callbackURL }: { callbackURL: string }) {
   return (
     <div className="wasp-auth-action">
       <Button variant="primary" size="large" onClick={handleSignIn} disabled={isLoading}>
-        <Image src="/brands/google.svg" width={20} height={20} alt="" aria-hidden="true" />
+        <GoogleIcon size={20} />
         {isLoading ? 'Redirection vers Google…' : 'Continuer avec Google'}
       </Button>
-      {hasError && <Text role="alert" className="wasp-auth-error">Connexion impossible. Réessayez.</Text>}
-      {isLoading && <Text role="status" size="small">Vous allez être redirigé vers Google.</Text>}
+      {hasError && (
+        <Text role="alert" className="wasp-auth-error">
+          Connexion impossible. Réessayez.
+        </Text>
+      )}
+      {isLoading && (
+        <Text role="status" size="small">
+          Vous allez être redirigé vers Google.
+        </Text>
+      )}
     </div>
   )
 }
