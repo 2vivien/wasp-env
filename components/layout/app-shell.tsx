@@ -44,6 +44,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const [accountOpen, setAccountOpen] = useState(false)
   const profile = useSWR('/api/me', fetchMe, { revalidateOnFocus: false })
 
   const lock = useCallback(() => {
@@ -78,16 +79,47 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="wasp-app-shell">
       <aside className="wasp-sidebar" aria-label="Navigation principale">
-        <Link className="wasp-sidebar-brand" href="/dashboard" aria-label="Wasp, vue générale">
-          <Image
-            src="/wasp-05.png"
-            alt="Wasp"
-            width={2825}
-            height={1061}
-            className="wasp-brand-image"
-            priority
-          />
-        </Link>
+        <div className="wasp-sidebar-top">
+          <Link className="wasp-sidebar-brand" href="/dashboard" aria-label="Wasp, vue générale">
+            <Image
+              src="/wasp-05.png"
+              alt="Wasp"
+              width={2825}
+              height={1061}
+              className="wasp-brand-image"
+              priority
+            />
+          </Link>
+          <button
+            type="button"
+            className="wasp-sidebar-account-button"
+            aria-label="Ouvrir le menu du compte"
+            aria-expanded={accountOpen}
+            onClick={() => setAccountOpen((current) => !current)}
+          >
+            {profile.data?.user?.image ? (
+              <Image src={profile.data.user.image} alt="" width={32} height={32} unoptimized />
+            ) : (
+              <PersonIcon size={18} aria-hidden="true" />
+            )}
+          </button>
+          {accountOpen && (
+            <div className="wasp-sidebar-account-menu">
+              <Link href="/settings" onClick={() => setAccountOpen(false)}>
+                Réglages
+              </Link>
+              <Link href="/security" onClick={() => setAccountOpen(false)}>
+                Sécurité
+              </Link>
+              <Link href="/activity" onClick={() => setAccountOpen(false)}>
+                Activité
+              </Link>
+              <Link href="/conditions" onClick={() => setAccountOpen(false)}>
+                Aide et conditions
+              </Link>
+            </div>
+          )}
+        </div>
         <nav>
           <ul>
             {SIDEBAR_ITEMS.map((item) => (

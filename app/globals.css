@@ -290,10 +290,64 @@ body {
   display: none;
 }
 
+.wasp-sidebar-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wasp-space-2);
+}
+
 .wasp-sidebar-brand {
   display: inline-flex;
   align-items: center;
   color: var(--wasp-text);
+}
+
+.wasp-sidebar-account-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: var(--borderWidth-thin) solid var(--wasp-border);
+  border-radius: 50%;
+  background: var(--wasp-surface);
+  color: var(--wasp-text);
+  cursor: pointer;
+}
+
+.wasp-sidebar-account-button img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.wasp-sidebar-account-menu {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: var(--wasp-space-2);
+  border: var(--borderWidth-thin) solid var(--wasp-border-strong);
+  border-radius: var(--wasp-radius-sm);
+  background: var(--wasp-surface);
+}
+
+.wasp-sidebar-account-menu a {
+  display: block;
+  padding: var(--wasp-space-2) var(--wasp-space-3);
+  border-radius: var(--wasp-radius-sm);
+  color: var(--wasp-text);
+  text-decoration: none;
+}
+
+.wasp-sidebar-account-menu a:hover {
+  background: color-mix(in srgb, var(--wasp-border) 45%, var(--wasp-surface));
 }
 
 .wasp-brand-image {
