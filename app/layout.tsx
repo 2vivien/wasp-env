@@ -8,6 +8,11 @@ export const metadata: Metadata = {
   title: 'Wasp — Vos secrets, un seul endroit sûr',
   description: 'Un coffre numérique privé pour organiser vos secrets et les partager sans e-mail.',
   applicationName: 'Wasp',
+  icons: {
+    icon: '/waspfavicon.png',
+    shortcut: '/waspfavicon.png',
+    apple: '/waspfavicon.png',
+  },
   openGraph: {
     title: 'Wasp — Vos secrets, un seul endroit sûr',
     description:
