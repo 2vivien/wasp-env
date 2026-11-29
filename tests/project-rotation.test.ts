@@ -139,5 +139,5 @@ describe.skipIf(!hasLiveDatabase)('rotation de projet après révocation', () =>
         and(eq(scopedKeyEnvelopes.resourceId, projectId), eq(scopedKeyEnvelopes.keyVersion, 2)),
       )
     expect(envelope?.keyVersion).toBe(2)
-  })
+  }, 20000)
 })

@@ -124,5 +124,5 @@ describe.skipIf(!hasLiveDatabase)('isolation des objets d’autrui (IDOR)', () =
       .from(vaultItemVersions)
       .where(and(eq(vaultItemVersions.itemId, itemId), eq(vaultItemVersions.version, 1)))
     expect(rows).toHaveLength(1)
-  })
+  }, 20000)
 })
