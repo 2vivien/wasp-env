@@ -32,6 +32,13 @@ The password, root, and vault keys stay in memory only. This does not replace au
 - **Alternative écartée :** RLS avec `current_setting` non positionné, non testable et non vérifié en CI.
 - **Réaffirmé le 27/11/2026 :** l'isolation est désormais couverte par `tests/idor.test.ts` sur la base de test en CI ; l'activation de RLS resterait une défense en profondeur nécessitant une identité par transaction, non présente dans le pool pg actuel.
 
+## 2026-11-29 — Estimation de force de la phrase secrète
+
+- **Choix :** estimation locale (longueur, diversité, mots, motifs répétitifs) avec score ≥ 3 requis, et génération de six mots via `crypto.getRandomValues`.
+- **Raison :** éviter une dépendance de dictionnaire lourde sur la landing et garder un contrôle entièrement côté navigateur ; la phrase générée est classée « Forte » par l'estimateur.
+- **Écart assumé :** la spec 03 §8 mentionne zxcvbn ; l'implémentation actuelle n'utilise pas zxcvbn-ts et peut sous-estimer certaines phrases. Piste d'amélioration documentée, sans bloquer l'onboarding.
+- **Alternative écartée :** conserver la seule comparaison de longueur, qui affichait « Faible » pour des phrases pourtant valides.
+
 ## 2026-11-27 — CSP et polices
 
 - **Choix :** `font-src 'self' data:` (au lieu de `'self'` seul) afin d'autoriser les polices embarquées en `data:` par les outils de prévisualisation, sans ouvrir les origines externes.
