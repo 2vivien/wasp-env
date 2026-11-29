@@ -206,6 +206,7 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
               <TextInput
                 value={answers[answerIndex] ?? ''}
                 maxLength={4}
+                placeholder="ex. AB12"
                 onChange={(event) =>
                   setAnswers((current) =>
                     current.map((value, index) =>
