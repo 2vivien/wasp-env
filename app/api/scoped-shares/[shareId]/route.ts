@@ -202,6 +202,7 @@ export async function DELETE(request: Request, { params }: RouteContext) {
       resourceId: string
       resourceType: 'project' | 'secret'
       keyVersion: number
+      recipientId: string | null
     }
     jobId?: string
   } = {}
@@ -257,13 +258,14 @@ export async function DELETE(request: Request, { params }: RouteContext) {
     rotationRequired: revoked.resourceType === 'project',
     rotationJobId: result.jobId ?? null,
   })
-  if (revoked.recipientId) {
+  const revokedShare = result.revoked
+  if (revokedShare?.recipientId) {
     await notify({
-      userId: revoked.recipientId,
+      userId: revokedShare.recipientId,
       kind: 'share_revoked',
-      message: `L’accès qui vous a été partagé (${revoked.resourceType}) a été révoqué.`,
-      targetKind: revoked.resourceType,
-      targetId: revoked.resourceId,
+      message: `L’accès qui vous a été partagé (${revokedShare.resourceType}) a été révoqué.`,
+      targetKind: revokedShare.resourceType,
+      targetId: revokedShare.resourceId,
     })
   }
 }
