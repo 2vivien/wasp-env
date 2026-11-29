@@ -151,25 +151,34 @@ export function VaultsWorkspace() {
             modifié le {new Date(vault.updatedAt).toLocaleDateString('fr-FR')}
           </Text>
           {editingId === vault.id && (
-            <div className="wasp-inline-action">
-              <TextInput
-                aria-label="Nom du coffre"
-                value={draft.name}
-                onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                maxLength={60}
-              />
-              <TextInput
-                aria-label="Description du coffre"
-                value={draft.description}
-                onChange={(event) => setDraft({ ...draft, description: event.target.value })}
-                maxLength={200}
-              />
-              <Button variant="primary" onClick={() => void saveMeta(vault)}>
-                Enregistrer
-              </Button>
-              <Button variant="invisible" onClick={() => setEditingId(null)}>
-                Annuler
-              </Button>
+            <div className="wasp-rename-panel">
+              <Text>Renommer le coffre</Text>
+              <label className="wasp-field">
+                <span>Nom</span>
+                <TextInput
+                  aria-label="Nom du coffre"
+                  value={draft.name}
+                  onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+                  maxLength={60}
+                />
+              </label>
+              <label className="wasp-field">
+                <span>Description</span>
+                <TextInput
+                  aria-label="Description du coffre"
+                  value={draft.description}
+                  onChange={(event) => setDraft({ ...draft, description: event.target.value })}
+                  maxLength={200}
+                />
+              </label>
+              <div className="wasp-inline-action">
+                <Button variant="default" onClick={() => void saveMeta(vault)}>
+                  Enregistrer
+                </Button>
+                <Button variant="invisible" onClick={() => setEditingId(null)}>
+                  Annuler
+                </Button>
+              </div>
             </div>
           )}
           {editingId !== vault.id && (

@@ -1632,3 +1632,13 @@ html[data-color-mode] button[data-variant='danger'] {
   color: var(--wasp-muted);
   font-family: var(--fontStack-monospace, monospace);
 }
+
+.wasp-rename-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wasp-space-3);
+  padding: var(--wasp-space-4);
+  border: var(--borderWidth-thin) solid var(--wasp-border);
+  border-radius: var(--wasp-radius-md);
+  background: color-mix(in srgb, var(--wasp-border) 25%, var(--wasp-surface));
+}
