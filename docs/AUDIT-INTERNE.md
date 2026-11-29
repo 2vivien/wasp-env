@@ -17,6 +17,9 @@ Ce document est une **revue interne**, pas un audit indépendant. Il ne remplace
 | E-mail Google vérifié                | `lib/auth/verification.ts` + `lib/auth/session.ts`                        | vert                                                                       |
 | Chiffrement avant stockage           | vecteurs `src/crypto/*.test.ts`, couverture 95 % en lignes                | vert                                                                       |
 | Accessibilité                        | axe WCAG A/AA sur états publics et pages authentifiées (20 E2E)           | vert                                                                       |
+| Configuration serveur                | `lib/env.ts` échoue avec la liste des variables manquantes                | vert                                                                       |
+| CSP                                  | `font-src 'self' data:`, aucune origine externe autorisée                 | vert                                                                       |
+| Pages serveur                        | états d'erreur explicites sur les pages avec base/session                 | vert                                                                       |
 
 ## Limites explicitement non couvertes
 
