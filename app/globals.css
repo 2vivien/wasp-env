@@ -477,12 +477,6 @@ body {
   box-shadow: 0 12px 32px color-mix(in srgb, var(--wasp-text) 16%, transparent);
 }
 
-.wasp-login-dialog button[data-variant='default'] {
-  border-color: var(--wasp-text);
-  background: var(--wasp-surface);
-  color: var(--wasp-text);
-}
-
 .wasp-login-wrap {
   min-height: 100vh;
   display: grid;
@@ -566,11 +560,19 @@ body {
   object-fit: contain;
 }
 
-.wasp-login-logo {
-  position: relative;
-  width: 72%;
-  height: auto;
-  object-fit: contain;
+.wasp-login-google-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wasp-space-3);
+  white-space: nowrap;
+  border-color: var(--wasp-border-strong);
+  background: color-mix(in srgb, var(--wasp-text) 78%, var(--wasp-surface));
+  color: var(--wasp-surface);
+}
+
+.wasp-login-google-button svg {
+  flex: none;
 }
 
 .wasp-login-card h1 {

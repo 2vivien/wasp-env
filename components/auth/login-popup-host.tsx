@@ -83,23 +83,21 @@ export function LoginPopupHost() {
         </button>
         <div className="wasp-login-art">
           <Image
-            src="/auth.png"
+            src="/connexion.png"
             alt=""
             width={1600}
             height={1600}
             priority
             className="wasp-login-art-image"
           />
-          <Image
-            src="/wasp-05.png"
-            alt="Wasp"
-            width={2825}
-            height={1061}
-            priority
-            className="wasp-login-logo"
-          />
         </div>
-        <Button variant="default" size="large" disabled={busy} onClick={() => void signIn()}>
+        <Button
+          variant="default"
+          size="large"
+          className="wasp-login-google-button"
+          disabled={busy}
+          onClick={() => void signIn()}
+        >
           <GoogleIcon size={20} />
           {busy ? 'Redirection vers Google…' : 'Continuer avec Google'}
         </Button>
