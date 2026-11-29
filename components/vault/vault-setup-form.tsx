@@ -22,7 +22,6 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
     // Initialisation unique après montage : évite toute aléa SSR/client et toute boucle de rendu.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPassphrase(initial)
-
     setConfirmation(initial)
   }, [])
 
