@@ -321,6 +321,14 @@ body {
   text-overflow: ellipsis;
 }
 
+.wasp-user-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .wasp-sidebar-search,
 .wasp-sidebar nav a,
 .wasp-sidebar-footer,

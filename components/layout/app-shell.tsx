@@ -33,7 +33,10 @@ function isPublicPath(pathname: string): boolean {
 async function fetchMe(url: string) {
   const response = await fetch(url, { cache: 'no-store' })
   if (!response.ok) throw new Error('Profil indisponible')
-  return response.json() as Promise<{ profile: { handle: string | null } | null }>
+  return response.json() as Promise<{
+    profile: { handle: string | null } | null
+    user: { name: string; email: string; image: string | null } | null
+  }>
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -98,17 +101,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="wasp-sidebar-footer">
           <div className="wasp-sidebar-identity">
-            <span className="wasp-settings-avatar">
-              <PersonIcon size={20} aria-hidden="true" />
-            </span>
+            {profile.data?.user?.image ? (
+              <Image
+                src={profile.data.user.image}
+                alt=""
+                width={36}
+                height={36}
+                unoptimized
+                className="wasp-user-avatar"
+              />
+            ) : (
+              <span className="wasp-settings-avatar">
+                <PersonIcon size={20} aria-hidden="true" />
+              </span>
+            )}
             <div>
-              <Text size="small">{profile.data?.profile?.handle ?? 'Profil'}</Text>
-              <Text size="small">Compte personnel</Text>
+              <Text size="small">
+                {profile.data?.user?.name ?? profile.data?.profile?.handle ?? 'Profil'}
+              </Text>
+              <Text size="small">{profile.data?.user?.email ?? ''}</Text>
             </div>
           </div>
-          <Button variant="invisible" onClick={lock}>
-            {messages.nav.lock}
-          </Button>
         </div>
       </aside>
       <div className="wasp-app-main">
