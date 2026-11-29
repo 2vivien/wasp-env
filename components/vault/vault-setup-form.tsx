@@ -194,7 +194,7 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
           </Button>
         </div>
         <form className="wasp-vault-form" onSubmit={handleSave}>
-          <Text>
+          <Text id="group-confirmation-help">
             Cliquez sur un groupe ci-dessus : il est copié automatiquement. Collez-le ensuite dans
             le champ qui porte le même numéro. Exemple : « Groupe 1 » se remplit avec le contenu de
             la ligne « 1 : … ». Chaque groupe fait 4 caractères, sauf le dernier qui peut en faire
@@ -207,6 +207,7 @@ export function VaultSetupForm({ onCreated }: { onCreated: (vault: VaultRecord) 
                 value={answers[answerIndex] ?? ''}
                 maxLength={4}
                 placeholder="ex. AB12"
+                aria-describedby="group-confirmation-help"
                 onChange={(event) =>
                   setAnswers((current) =>
                     current.map((value, index) =>
