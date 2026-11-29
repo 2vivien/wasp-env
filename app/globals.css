@@ -1527,3 +1527,78 @@ html[data-color-mode] button[data-variant='danger'] {
   background: color-mix(in srgb, var(--wasp-border) 55%, var(--wasp-surface));
   color: var(--wasp-text);
 }
+
+/* Réglages compacts : une colonne, des groupes et des lignes. */
+.wasp-dashboard-content.wasp-settings-page {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.wasp-settings-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wasp-space-4);
+}
+
+.wasp-settings-profile-card {
+  display: flex;
+  align-items: center;
+  gap: var(--wasp-space-3);
+  padding: var(--wasp-space-4);
+  border-radius: var(--wasp-radius-md);
+  background: color-mix(in srgb, var(--wasp-border) 40%, var(--wasp-surface));
+}
+
+.wasp-settings-profile-card div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wasp-settings-group-label {
+  color: var(--wasp-muted);
+  margin-top: var(--wasp-space-2);
+}
+
+.wasp-settings-group {
+  overflow: hidden;
+  border-radius: var(--wasp-radius-md);
+  background: color-mix(in srgb, var(--wasp-border) 30%, var(--wasp-surface));
+}
+
+.wasp-settings-group .wasp-settings-row {
+  border: 0;
+  border-bottom: var(--borderWidth-thin) solid var(--wasp-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.wasp-settings-group .wasp-settings-row:last-child {
+  border-bottom: 0;
+}
+
+.wasp-settings-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wasp-space-3);
+  padding: var(--wasp-space-3) var(--wasp-space-4);
+  border-bottom: var(--borderWidth-thin) solid var(--wasp-border);
+  color: var(--wasp-text);
+  text-decoration: none;
+}
+
+.wasp-settings-link svg {
+  margin-left: auto;
+  color: var(--wasp-muted);
+}
+
+.wasp-settings-group .wasp-vault-card {
+  padding: var(--wasp-space-4);
+  border: 0;
+  background: transparent;
+}
+
+.wasp-settings-group.wasp-settings-group-flat .wasp-vault-card {
+  padding: 0;
+}

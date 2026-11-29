@@ -4,17 +4,11 @@ import { useSyncExternalStore, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button, Heading, Text, TextInput, Textarea, ToggleSwitch } from '@primer/react'
+import { ChevronRightIcon, PersonIcon } from '@primer/octicons-react'
 import { preferencesStore, savePreferences, type Preferences } from '@/lib/preferences'
 import { SecurityBackup } from '@/components/security/security-backup'
 import { IdentityKeyMaintenance } from '@/components/security/identity-key-maintenance'
 import { SignOutButton } from './sign-out-button'
-import {
-  ChevronRightIcon,
-  DatabaseIcon,
-  PaintbrushIcon,
-  PersonIcon,
-  ShieldIcon,
-} from '@primer/octicons-react'
 
 type Profile = {
   handle: string | null
@@ -51,7 +45,6 @@ export function SettingsWorkspace({
         body: JSON.stringify({ displayName: displayName.trim() || null, bio: bio || null }),
       })
       if (!response.ok) throw new Error('Profil non enregistré')
-
       setStatus('Compte mis à jour.')
     } catch {
       setStatus('Mise à jour impossible. Réessayez.')
@@ -61,216 +54,175 @@ export function SettingsWorkspace({
   }
 
   return (
-    <section className="wasp-dashboard-content wasp-settings" aria-labelledby="settings-title">
+    <section className="wasp-dashboard-content wasp-settings-page" aria-labelledby="settings-title">
       <Heading as="h1" id="settings-title">
         Réglages
       </Heading>
-      <div className="wasp-settings-layout">
-        <aside className="wasp-settings-menu" aria-label="Sections des réglages">
-          <div className="wasp-settings-menu-profile">
-            {user.image ? (
-              <Image
-                src={user.image}
-                alt=""
-                width={44}
-                height={44}
-                unoptimized
-                className="wasp-user-avatar"
-              />
-            ) : (
-              <span className="wasp-settings-avatar">
-                <PersonIcon size={20} aria-hidden="true" />
-              </span>
-            )}
-            <div>
-              <Text size="small">{profile?.handle ?? user.name}</Text>
-              <Text size="small">{user.email}</Text>
-            </div>
+      <div className="wasp-settings-column">
+        <div className="wasp-settings-profile-card">
+          {user.image ? (
+            <Image
+              src={user.image}
+              alt=""
+              width={44}
+              height={44}
+              unoptimized
+              className="wasp-user-avatar"
+            />
+          ) : (
+            <span className="wasp-settings-avatar">
+              <PersonIcon size={20} aria-hidden="true" />
+            </span>
+          )}
+          <div>
+            <Text>{profile?.handle ?? user.name}</Text>
+            <Text size="small">{user.email}</Text>
           </div>
-          <div className="wasp-settings-menu-footer">
-            <SignOutButton />
-          </div>
-          <nav className="wasp-settings-menu-nav">
-            <a href="#compte">
-              <PersonIcon size={16} aria-hidden="true" />
-              <span>Compte</span>
-              <ChevronRightIcon size={16} aria-hidden="true" />
-            </a>
-            <a href="#apparence">
-              <PaintbrushIcon size={16} aria-hidden="true" />
-              <span>Apparence</span>
-              <ChevronRightIcon size={16} aria-hidden="true" />
-            </a>
-            <a href="#securite">
-              <ShieldIcon size={16} aria-hidden="true" />
-              <span>Sécurité</span>
-              <ChevronRightIcon size={16} aria-hidden="true" />
-            </a>
-            <a href="#donnees">
-              <DatabaseIcon size={16} aria-hidden="true" />
-              <span>Données</span>
-              <ChevronRightIcon size={16} aria-hidden="true" />
-            </a>
-          </nav>
-        </aside>
+        </div>
 
-        <div className="wasp-settings-panels">
-          <section className="wasp-vault-card" id="compte" aria-labelledby="account-title">
-            <Heading as="h2" id="account-title">
-              Compte
-            </Heading>
-            <div className="wasp-settings-identity">
-              {user.image ? (
-                <Image
-                  src={user.image}
-                  alt=""
-                  width={44}
-                  height={44}
-                  unoptimized
-                  className="wasp-user-avatar"
-                />
-              ) : (
-                <span className="wasp-settings-avatar">
-                  <PersonIcon size={20} aria-hidden="true" />
-                </span>
-              )}
-              <div>
-                <Text size="small">
-                  {displayName || user.name} · {user.email}
-                </Text>
-              </div>
-            </div>
-            <label className="wasp-field">
-              <span>Nom affiché</span>
-              <TextInput
-                value={displayName}
-                maxLength={50}
-                onChange={(event) => setDisplayName(event.target.value)}
-              />
-            </label>
-            <label className="wasp-field">
-              <span>Biographie</span>
-              <Textarea
-                value={bio}
-                maxLength={160}
-                rows={3}
-                onChange={(event) => setBio(event.target.value)}
-              />
-            </label>
-            <div className="wasp-inline-action">
-              <Button variant="default" disabled={busy} onClick={() => void saveAccount()}>
-                {busy ? 'Enregistrement…' : 'Enregistrer le profil'}
-              </Button>
-            </div>
-            {status && (
+        <Text className="wasp-settings-group-label">Général</Text>
+        <div className="wasp-settings-group">
+          <div className="wasp-settings-row" id="theme-label">
+            <Text>Thème</Text>
+            <select
+              aria-labelledby="theme-label"
+              value={preferences.theme}
+              onChange={(event) => update({ theme: event.target.value as Preferences['theme'] })}
+            >
+              <option value="light">Clair</option>
+              <option value="dark">Sombre</option>
+              <option value="system">Système</option>
+            </select>
+          </div>
+          <div className="wasp-settings-row" id="language-label">
+            <Text>Langue</Text>
+            <select
+              aria-labelledby="language-label"
+              value={preferences.language}
+              onChange={() => update({ language: 'fr' })}
+            >
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <div className="wasp-settings-row" id="density-label">
+            <Text>Densité</Text>
+            <select
+              aria-labelledby="density-label"
+              value={preferences.density}
+              onChange={(event) =>
+                update({ density: event.target.value as Preferences['density'] })
+              }
+            >
+              <option value="comfortable">Confortable</option>
+              <option value="compact">Compact</option>
+            </select>
+          </div>
+          <div className="wasp-settings-row" id="sidebar-label">
+            <Text>Barre latérale repliée</Text>
+            <ToggleSwitch
+              aria-labelledby="sidebar-label"
+              checked={preferences.sidebarCollapsed}
+              onChange={(checked) => update({ sidebarCollapsed: checked })}
+            />
+          </div>
+          <div className="wasp-settings-row" id="remask-label">
+            <Text>Remasquer à la perte de focus</Text>
+            <ToggleSwitch
+              aria-labelledby="remask-label"
+              checked={preferences.remaskOnBlur}
+              onChange={(checked) => update({ remaskOnBlur: checked })}
+            />
+          </div>
+        </div>
+
+        <Text className="wasp-settings-group-label">Compte</Text>
+        <div className="wasp-settings-group">
+          <div className="wasp-settings-row">
+            <Text>Nom affiché</Text>
+            <TextInput
+              aria-label="Nom affiché"
+              value={displayName}
+              maxLength={50}
+              onChange={(event) => setDisplayName(event.target.value)}
+            />
+          </div>
+          <div className="wasp-settings-row">
+            <Text>Biographie</Text>
+            <Textarea
+              aria-label="Biographie"
+              value={bio}
+              maxLength={160}
+              rows={2}
+              onChange={(event) => setBio(event.target.value)}
+            />
+          </div>
+          <div className="wasp-settings-row">
+            <Button variant="default" disabled={busy} onClick={() => void saveAccount()}>
+              {busy ? 'Enregistrement…' : 'Enregistrer le profil'}
+            </Button>
+          </div>
+          {status && (
+            <div className="wasp-settings-row">
               <Text size="small" role="status">
                 {status}
               </Text>
-            )}
-          </section>
-
-          <section className="wasp-vault-card" id="apparence" aria-labelledby="appearance-title">
-            <Heading as="h2" id="appearance-title">
-              Apparence
-            </Heading>
-            <label className="wasp-field">
-              <span>Thème</span>
-              <select
-                value={preferences.theme}
-                onChange={(event) => update({ theme: event.target.value as Preferences['theme'] })}
-              >
-                <option value="light">Clair</option>
-                <option value="dark">Sombre</option>
-                <option value="system">Système</option>
-              </select>
-            </label>
-            <label className="wasp-field">
-              <span>Densité</span>
-              <select
-                value={preferences.density}
-                onChange={(event) =>
-                  update({ density: event.target.value as Preferences['density'] })
-                }
-              >
-                <option value="comfortable">Confortable</option>
-                <option value="compact">Compact</option>
-              </select>
-            </label>
-            <div className="wasp-settings-row" id="sidebar-collapsed-label">
-              <Text>Barre latérale repliée</Text>
-              <ToggleSwitch
-                aria-labelledby="sidebar-collapsed-label"
-                checked={preferences.sidebarCollapsed}
-                onChange={(checked) => update({ sidebarCollapsed: checked })}
-              />
             </div>
-            <label className="wasp-field">
-              <span>Langue de l’interface</span>
-              <select value={preferences.language} onChange={() => update({ language: 'fr' })}>
-                <option value="fr">Français</option>
-              </select>
-            </label>
-          </section>
+          )}
+          <Link className="wasp-settings-link" href="/security">
+            Phrase, récupération et sessions <ChevronRightIcon size={16} aria-hidden="true" />
+          </Link>
+          <Link className="wasp-settings-link" href="/activity">
+            Journal d’activité <ChevronRightIcon size={16} aria-hidden="true" />
+          </Link>
+          <Link className="wasp-settings-link" href="/conditions">
+            Conditions d’utilisation <ChevronRightIcon size={16} aria-hidden="true" />
+          </Link>
+          <div className="wasp-settings-row">
+            <SignOutButton />
+          </div>
+        </div>
 
-          <section className="wasp-vault-card" id="securite" aria-labelledby="security-title">
-            <Heading as="h2" id="security-title">
-              Sécurité
-            </Heading>
-            <label className="wasp-field">
-              <span>Verrouillage automatique (minutes)</span>
-              <TextInput
-                type="number"
-                min={1}
-                max={120}
-                value={preferences.idleMinutes}
-                onChange={(event) => update({ idleMinutes: Number(event.target.value) })}
-              />
-            </label>
-            <label className="wasp-field">
-              <span>Délai de révélation (secondes)</span>
-              <TextInput
-                type="number"
-                min={5}
-                max={60}
-                value={preferences.revealSeconds}
-                onChange={(event) => update({ revealSeconds: Number(event.target.value) })}
-              />
-            </label>
-            <label className="wasp-field">
-              <span>Effacement du presse-papiers (secondes)</span>
-              <TextInput
-                type="number"
-                min={10}
-                max={120}
-                value={preferences.clipboardSeconds}
-                onChange={(event) => update({ clipboardSeconds: Number(event.target.value) })}
-              />
-            </label>
-            <div className="wasp-settings-row" id="remask-blur-label">
-              <Text>Remasquer à la perte de focus</Text>
-              <ToggleSwitch
-                aria-labelledby="remask-blur-label"
-                checked={preferences.remaskOnBlur}
-                onChange={(checked) => update({ remaskOnBlur: checked })}
-              />
-            </div>
-            <IdentityKeyMaintenance />
-            <div className="wasp-inline-action">
-              <Button as={Link} href="/security">
-                Phrase, récupération et sessions
-              </Button>
-              <Button as={Link} href="/activity">
-                Journal d’activité
-              </Button>
-            </div>
-          </section>
+        <Text className="wasp-settings-group-label">Sécurité</Text>
+        <div className="wasp-settings-group">
+          <div className="wasp-settings-row">
+            <Text>Verrouillage automatique (minutes)</Text>
+            <TextInput
+              aria-label="Verrouillage automatique"
+              type="number"
+              min={1}
+              max={120}
+              value={preferences.idleMinutes}
+              onChange={(event) => update({ idleMinutes: Number(event.target.value) })}
+            />
+          </div>
+          <div className="wasp-settings-row">
+            <Text>Délai de révélation (secondes)</Text>
+            <TextInput
+              aria-label="Délai de révélation"
+              type="number"
+              min={5}
+              max={60}
+              value={preferences.revealSeconds}
+              onChange={(event) => update({ revealSeconds: Number(event.target.value) })}
+            />
+          </div>
+          <div className="wasp-settings-row">
+            <Text>Effacement du presse-papiers (secondes)</Text>
+            <TextInput
+              aria-label="Effacement du presse-papiers"
+              type="number"
+              min={10}
+              max={120}
+              value={preferences.clipboardSeconds}
+              onChange={(event) => update({ clipboardSeconds: Number(event.target.value) })}
+            />
+          </div>
+          <IdentityKeyMaintenance />
+        </div>
 
-          <section className="wasp-vault-card" id="donnees" aria-labelledby="data-title">
-            <Heading as="h2" id="data-title">
-              Données
-            </Heading>
-            <SecurityBackup />
-          </section>
+        <Text className="wasp-settings-group-label">Données</Text>
+        <div className="wasp-settings-group wasp-settings-group-flat">
+          <SecurityBackup />
         </div>
       </div>
     </section>
