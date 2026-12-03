@@ -33,7 +33,7 @@
     "@primer/primitives": "^11.10.0",
     "@primer/react": "^38.46.0",
     "@tanstack/react-virtual": "^3.14.28",
-    "better-auth": "^1.7.28",
+    "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",
     "libsodium-wrappers-sumo": "^0.8.4",
     "next": "^16.4.6",
